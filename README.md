@@ -1,5 +1,7 @@
 # unity-openxr-linux
 
+> **Credits:** This tool was designed and written by **Claude** (Anthropic's AI model) using [Claude Code](https://claude.com/claude-code). [@kade276333](https://github.com/kade276333) requested it, tested it on their own setup, and published it here.
+
 Makes **OpenXR Play mode work in the Linux Unity Editor** (SteamVR, Monado, WiVRn, ALVR…).
 
 Unity's `com.unity.xr.openxr` package ships no Linux editor plugin. It does ship an Android x86_64 build
@@ -44,3 +46,7 @@ Then open an OpenXR project from Unity Hub, start your runtime, and press Play.
 **Notes:** x86_64 only (like the Unity Editor). If you use Unity Version Control in the editor and see the
 asset database break, the `com.unity.collab-proxy` package walks folders with `fts` and moves the whole
 editor's working directory; remove it from the project and use the standalone Version Control app instead.
+
+## Credits
+
+Written by Claude (Anthropic) with Claude Code, at the request of kade276333, who tested and published it. Not affiliated with or endorsed by Meta, Unity, or Valve.
