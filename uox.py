@@ -422,7 +422,7 @@ XR_FIXES = [
      r"\1if (System.IO.File.Exists(assetPath)) // uox-xr-fix:xrm-general-asset (never overwrite a settings file the database hasn't loaded yet)"
      r"\1{\1    var existing = AssetDatabase.LoadAssetAtPath<XRGeneralSettingsPerBuildTarget>(assetPath);"
      r"\1    if (existing == null)\1        return generalSettings;"
-     r"\1    EditorBuildSettings.AddConfigObject(XRGeneralSettings.settingsKey, existing, true);"
+     r"\1    EditorBuildSettings.AddConfigObject(XRGeneralSettings.k_SettingsKey, existing, true);"
      r"\1    return existing;\1}"
      r"\1AssetDatabase.CreateAsset(generalSettings, assetPath);"),
     ("xrm-provider-asset", "com.unity.xr.management", "Editor/XRConfigurationProvider.cs",
@@ -454,6 +454,11 @@ def patch_xr_packages(project):
             except OSError:
                 continue
             if f"uox-xr-fix:{fix_id}" in text:
+                # Earlier versions of this fix used a field that doesn't exist (compile error).
+                repaired = text.replace("XRGeneralSettings.settingsKey", "XRGeneralSettings.k_SettingsKey")
+                if fix_id == "xrm-general-asset" and repaired != text:
+                    write(path, repaired)
+                    applied.append(f"{fix_id} repair ({entry})")
                 continue
             new, count = re.subn(pattern, replacement, text, count=1)
             if count:
